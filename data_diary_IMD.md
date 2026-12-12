@@ -63,13 +63,19 @@ The ten largest single-cell daily values (2001-2020):
 | 2004-09-22 | 644.8 | 27.00, 80.50 (Uttar Pradesh) | Uncertain |
 | 2001-08-09 | 639.3 | 21.25, 79.50 (Vidarbha) | Suspicious |
 
-The region names and assessments are from general knowledge, not from records I checked.
+The region names and assessments are from general knowledge, not from records I checked, so **(verify)**.
 
 **Detail on 2001-10-06 (22.25 N, 79.0 E):** the cell received 19.0, 490.2, 315.4, 277.5, 28.5 and 822.1 mm on 1 to 6 October (about 1,950 mm in six days), then 0.2, 0.5, 0.0 and 0.6 mm. The 3x3 neighbourhood on 6 October ranged from 3.6 to 822.1 mm with a sharp single peak (about 16 mm one cell to the south). This pattern is consistent with a single station reading spread by interpolation, but that is a hypothesis.
 
 **Treatment:** values are **not removed**. Percentile thresholds and counts of days above them are robust to isolated outliers, so the baseline is unaffected. Magnitude-based analyses (means, totals, intensity trends, ML regression) could be pulled by them. Plan: cross-check these dates against GPM IMERG and ERA5 in a later week.
 
-## Design choices used in the baseline
+## Season check (JJAS)
+
+- All-India area-weighted mean rainfall by day of year, 2001-2020 (from the notebook): low in winter, a steep rise around days 150-170, a peak of roughly 9-10 mm/day around days 190-220, and back near 1 mm/day by about day 300 (read by eye from the plot).
+- JJAS (122 days) holds **75.8%** of annual all-India rainfall; 15 May to 15 Oct (154 days) holds **83.1%**.
+- Implication: JJAS is a reasonable national baseline. Which regions it fits poorly (the far north, the southeast) is still to be checked cell by cell.
+
+## Planned baseline definition (not yet computed in the notebook)
 
 - Season: JJAS (June to September), 122 days per year, 2,440 days per cell over 2001-2020.
 - Percentile: 95th, computed per grid cell, on wet days only (rain of 1 mm or more). The all-days version is computed for comparison.
@@ -87,14 +93,3 @@ It is the standard gauge-based reference for Indian rainfall, so it is the natur
 - [ ] Region names and plausibility of the large values
 - [ ] Station peak for the Mumbai event
 - [ ] Cross-check suspicious dates with IMERG and ERA5
-
-## Season check (JJAS)
-- All-India area-weighted seasonal cycle, 2001-2020: winter baseline about 0.5-1 mm/day;
-  steep rise around days 150-170; peak about 9-10 mm/day around days 190-220;
-  steep fall around days 255-290; near 1 mm/day by about day 300.
-- JJAS (122 days) holds 75.8% of annual all-India rainfall; 15 May to 15 Oct (154 days) holds 83.1%.
-- Per-cell JJAS fraction (map): high over NW, west and central India; lower over the southern
-  peninsula and Northeast; lowest over the far north (J&K, Ladakh, Himachal).
-  [replace with the quantile numbers from the check above]
-- Implication: JJAS is a reasonable national baseline but fits poorly in the far north,
-  the southeast and parts of the Northeast. Season sensitivity test planned.

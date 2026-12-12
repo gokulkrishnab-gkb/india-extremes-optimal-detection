@@ -1,6 +1,6 @@
-# Project Notes: Week 1 (IMD Rainfall Data)
+# Background notes: concepts behind the IMD rainfall project
 
-*Plain-language record of what the dataset is, what we did, and what each result means. Update it as the project grows.*
+*Concepts in simple words, for reference. Daily progress is in `journal/`, dataset facts are in `data_diary_IMD.md`.*
 
 ---
 
@@ -16,7 +16,7 @@ flowchart TD
     E --> F["Step 5: Uncertainty, write-up, preprint"]
 ```
 
-We are at **Step 1**.
+The journal records which step we are at.
 
 ---
 
@@ -104,7 +104,7 @@ flowchart TD
 | All JJAS days | every day, including dry spells | zero-rain days pull the threshold down |
 | Wet days only | days with rain of 1 mm or more | threshold reflects how heavy the rain is when it rains; the more common choice in rainfall-extremes studies, and the one the notebook uses for extreme-day counts |
 
-Section 5 of the notebook computes both so you can see how the map changes.
+The notebook will compute both when we reach the percentile step.
 
 ### A consequence that is easy to miss
 By construction, **about 5% of days exceed the threshold in every cell**, roughly 6 days per season (122 × 0.05). With the wet-day version the share of all days is slightly under 5%, since only wet days entered the percentile.
@@ -159,15 +159,6 @@ flowchart TD
     D -->|"No: wet days only, 1 mm or more"| F["Intensity of rain given that it rained: our baseline"]
 ```
 
-### Check it in your data
-```python
-# Fraction of JJAS days that are wet (>= 1 mm) in each cell.
-# (jjas >= 1.0) is False for NaN cells, so restore NaN before averaging.
-wet_frac = (jjas >= 1.0).where(jjas.notnull()).mean("time")
-wet_frac.plot(cmap="Blues", figsize=(6, 5))
-plt.title("Fraction of JJAS days with rain >= 1 mm")
-```
-Expect high values along the Western Ghats and Northeast and low values in Rajasthan and Gujarat. The difference between the all-days and wet-days threshold maps should be largest where this fraction is lowest.
 
 ---
 
@@ -246,7 +237,7 @@ Mixing these up gives wrong results. If NaN were treated as 0, averages would be
 | Valid cells (land, with data) | 17,415 − 12,451 = **4,964** |
 | NaN cells on each day | **12,451 every single day (min = max)** |
 
-**What "every day the same count" means:** the number of NaN squares did not change from day to day. The most natural explanation is that the NaN squares are always the *same* squares, i.e. a fixed map of "outside India", and no valid square has a missing day. We will confirm this with one stricter test (see Open items).
+**What "every day the same count" means:** the number of NaN squares did not change from day to day. The most natural explanation is that the NaN squares are always the *same* squares, i.e. a fixed map of "outside India", and no valid square has a missing day. A stricter check later confirmed it: no cell is NaN on only some days.
 
 **Why it matters:** every valid square has all 7305 days of data. So when we later compute things like the 95th percentile for each square, each square is based on the same number of days, and no special treatment is needed.
 
@@ -258,68 +249,19 @@ Mixing these up gives wrong results. If NaN were treated as 0, averages would be
 
 ## 7. What we have done so far
 
-```mermaid
-flowchart TD
-    A["Wrote environment.yml: list of packages and Python version"] --> B["conda env create: built the extremes environment"]
-    B --> C["conda activate extremes: switched to that environment"]
-    C --> D["Created GitHub repo and project folder structure"]
-    D --> E["Cell 1: imported libraries, set START=2001, END=2020 and DATA_DIR"]
-    E --> F["Cell 2: imd.get_data downloaded 20 yearly rainfall files into data/"]
-    F --> G["Cell 3: imd.open_data and get_xarray built the xarray Dataset"]
-    G --> H["Sanity checks on min, max, NaN fraction, grid, NaN per day"]
-    H --> I{"Do the results look physically sensible?"}
-    I -->|"Yes so far"| J["Next: locate the maximum, plot a day and the seasonal cycle"]
-    I -->|"No"| K["Investigate before analysing"]
-```
-
-### Result of each step
-
-| Step | What it did | Result |
-|---|---|---|
-| Environment | Isolated toolbox for this project | Built and activated (`extremes`) |
-| Download | 20 yearly files from IMD | Success, data in `data/` |
-| Open data | Combined into one xarray Dataset | 7305 × 129 × 135, variable `rain` |
-| Check: min | Is there any -999 fill value left? | Min = 0.0, so none left |
-| Check: max | Is the largest value plausible? | 822.06 mm/day (extreme but possible) |
-| Check: NaN fraction | How much is outside India? | 0.715 |
-| Check: grid | Are coordinates as expected? | lat 6.5 to 38.5, lon 66.5 to 100.0, step 0.25 |
-| Check: NaN per day | Is missingness stable in time? | 12,451 every day |
-
-### Why we do sanity checks first
-
-In collider analysis you check detector performance and distributions before trusting a result. Here it is the same: before computing anything scientific, confirm the data has the right size, units, range and missing values. Many errors in climate analysis come from skipping this.
+Progress is recorded day by day in `journal/`.
 
 ---
 
 ## 8. Key numbers (for the data diary)
 
-```
-Dataset: IMD gridded daily rainfall, 0.25 degree
-Producer: India Meteorological Department (IMD), Pune
-Period used: 2001-2020 (7305 days)
-Grid: 129 (lat) x 135 (lon) = 17,415 cells; 4,964 valid land cells
-Missing values: 71.5% NaN, same count every day (fixed land mask, to be confirmed)
-Units: mm/day
-Min / max daily rainfall: 0.0 / 822.06 mm/day
-Dtype: float64 (about 1 GB in memory)
-CRS: EPSG:4326 (latitude/longitude)
-Access: imdlib, downloaded 2026-12-07
-```
+The dataset facts are kept in one place: `data_diary_IMD.md`.
 
 ---
 
 ## 9. Open items (do these next)
 
-- [ ] Run the stricter mask check:
-  ```python
-  always_nan = rain.isnull().all("time")
-  ever_nan = rain.isnull().any("time")
-  print(int(always_nan.sum()), int(ever_nan.sum()))   # expect 12451 and 12451
-  ```
-- [ ] Find where and when the 822 mm/day maximum occurred and note whether it is plausible.
-- [ ] Plot one monsoon day and the all-India seasonal cycle, and describe what you see.
-- [ ] Finish `data_diary_IMD.md` from the key numbers above.
-- [ ] Verify against the Pai et al. (2014) paper: interpolation method, start year, and the definition of the rainfall day (time of day the daily total ends).
+Next steps are in `docs/timeline.md`.
 
 ---
 
