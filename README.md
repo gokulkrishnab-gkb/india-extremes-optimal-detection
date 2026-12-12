@@ -62,7 +62,7 @@ india-extremes-optimal-detection/
 - [x] Suspicious large values investigated (flagged, not removed)
 - [x] Seasonal cycle plotted: JJAS holds 75.8% of annual all-India rainfall (83.1% for 15 May to 15 Oct)
 - [x] Data diary written
-- [ ] Baseline: wet days per cell, 95th percentile maps (all days vs wet days)
+- [x] Baseline: wet days per cell, 95th percentile maps (all days vs wet days)
 - [ ] Extreme-day counts per season and a first trend map
 - [ ] Literature search and target list
 - [ ] Impact data (NDVI) and choice of impact target

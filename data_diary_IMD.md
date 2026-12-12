@@ -81,6 +81,7 @@ The region names and assessments are from general knowledge, not from records I 
 - Percentile: 95th, computed per grid cell, on wet days only (rain of 1 mm or more). The all-days version is computed for comparison.
 - Counts days above the threshold, not multi-day events.
 - Wet days (rain of 1 mm or more) per JJAS land cell (2,440 days each): min 0, median 1094, max 2266; 10 land cells have fewer than 200 wet days (their wet-day 95th percentile will be noisy or undefined).
+- Median 95th percentile of JJAS rainfall across land cells: 31.0 mm/day (all days), 46.2 mm/day (wet days only). The wet-day threshold is higher in every cell.
 
 ## Why I use it here
 
