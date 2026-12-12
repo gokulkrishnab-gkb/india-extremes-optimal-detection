@@ -60,11 +60,12 @@ My prediction before running: land cells = 4964, and about 10 land cells with fe
 
 Output I got:
 
-```
-(paste output here)
-```
+land cells: 4964
+wet days per land cell: min 0 median 1094 max 2266
+land cells with fewer than 200 wet days: 10
 
 What I learned from the output:
+Each land cell has 2,440 JJAS days. The median cell is wet on 1,094 of them (about 45%, roughly 55 days per season), and the count ranges from 0 to 2,266 across cells. Ten land cells have fewer than 200 wet days, so their wet-day 95th percentile will be noisy or undefined. Pitfall: summing an all-NaN cell gives 0, so mask counts with the land mask.
 
 ## Confusions and questions to ask
 -
