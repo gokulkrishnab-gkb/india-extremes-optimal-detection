@@ -85,6 +85,7 @@ The region names and assessments are from general knowledge, not from records I 
 - Closure test: the all-days threshold is exceeded on 4.99% of JJAS days; the wet-day threshold on 2.27% of all days (5.05% of wet days), as the definitions require.
 - Extreme days per JJAS season (wet-day 95th percentile): mean over land cells 2.77; the 20-season mean per cell ranges from 0.0 (the cell with no wet days) to 5.7; the all-India mean by season ranges from 2.09 to 3.44 (about ±25% around 2.77).
 - The mean number of extreme days per season is almost exactly proportional to the number of wet days (correlation 1.0), because about 5% of each cell's wet days are extreme by construction. The count reflects how often it rains, not how intense the rain is.
+- All-India mean extreme days per season, 2001-2020: slope 0.16 per decade (standard error 0.014 per year, p = 0.264). No detectable trend; exploratory only (20 points, year-to-year swings of about ±25%).
 
 ## Why I use it here
 

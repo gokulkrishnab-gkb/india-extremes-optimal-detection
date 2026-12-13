@@ -28,6 +28,7 @@ Extreme rainfall events are usually defined by a fixed rule, for example days ab
 | `docs/timeline.md` | The plan, day by day, with milestones |
 | `docs/targets_and_outreach.md` | Groups to contact and the outreach log |
 | `docs/update_triggers.md` | When to update README, CV and emails |
+| `docs/stats_notes.md` | Statistics ideas used (standard error, p-value, multiple testing) |
 | `figures/` | Figures saved from the notebooks |
 | `data/` | Local data files (not tracked by git) |
 
