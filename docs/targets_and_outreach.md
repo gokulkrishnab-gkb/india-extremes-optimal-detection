@@ -2,15 +2,15 @@
 
 **How to use:** update the Status column whenever something changes. "Verified" means I looked at a current page for this person or group. Everything else is from memory and must be checked on the group's own page before writing. Email addresses are not listed here: copy them from the official pages.
 
-Application deadlines will be searched on Day 10 (Thu 24 Dec).
+Application deadlines will be searched on Day 11 (Thu 17 Dec).
 
 ## Abroad (priority)
 
 | Who / where | Why it fits | Verified? | Status | Next action |
 |---|---|---|---|---|
-| Niklas Boers (TU Munich / PIK Potsdam, Germany) | Extremes, tipping points, time series; physicist; recent PhD/postdoc ads on Earth observation and ML | Yes (current page and ads) | Not contacted | Email around Day 20 (Tue 5 Jan) with repo link |
+| Niklas Boers (TU Munich / PIK Potsdam, Germany) | Extremes, tipping points, time series; physicist; recent PhD/postdoc ads on Earth observation and ML | Yes (current page and ads) | Not contacted | Email around Day 21 (Tue 29 Dec) (or Mon 4 Jan, after the holidays) with repo link |
 | Sebastian Bathiany (TU Munich) | Listed as a contact for position enquiries in Boers's group | Yes | Not contacted | Possible lower-pressure first email |
-| Gustau Camps-Valls (Valencia, Spain) | ML for Earth observation; frequent PhD/postdoc calls | Yes | Not contacted | Email around Day 20 (Tue 5 Jan) |
+| Gustau Camps-Valls (Valencia, Spain) | ML for Earth observation; frequent PhD/postdoc calls | Yes | Not contacted | Email around Day 21 (Tue 29 Dec) (or Mon 4 Jan, after the holidays) |
 | Maria Piles (Valencia, Spain) | Satellite soil moisture and vegetation (from memory) | Partly | Not contacted | Check her page first |
 | Markus Reichstein (MPI-BGC Jena, Germany) | Earth system data science | No | Not contacted | Verify, then email |
 | Xiaoxiang Zhu (TU Munich) | Deep learning on satellite data | No | Not contacted | Verify |
