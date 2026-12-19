@@ -4,10 +4,10 @@
 
 ## Overview
 
-| # | Paper | Topic | Relevance (high / medium / low) | Read on | Detailed notes |
+| # | Paper | Topic | Relevance (high / medium / low) | Status | Detailed notes |
 |---|---|---|---|---|---|
-| 1 | Zhao, Horvat and Gao (2025), *Environ. Res. Lett.* 20, 024048 | Optimal thresholds for extreme events, defined by occurrence rate | High (closest in climate extremes; states the "do not mix definitions with impacts" principle) | Day 9 | `docs/papers/zhao2025_opt.md` |
-| 2 | Landslide rainfall thresholds paper, *Landslides* (DOI 10.1007/s10346-021-01704-7) | Thresholds optimised against impacts | | Pending (planned Day 19) | |
+| 1 | Zhao, Horvat and Gao (2025), *Environ. Res. Lett.* 20, 024048 | Optimal thresholds for extreme events, defined by occurrence rate | High (closest in climate extremes; states the "do not mix definitions with impacts" principle) | Read on Day 9 | `docs/papers/zhao2025_opt.md` |
+| 2 | Landslide rainfall thresholds paper, *Landslides* (DOI 10.1007/s10346-021-01704-7) | Thresholds optimised against impacts | High (closest method) | **Deferred to Day 18 (Wed 30 Dec)**; read selectively | |
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## Paper 2: Landslide rainfall-thresholds paper
 
-*Landslides.* DOI: 10.1007/s10346-021-01704-7. (Add the authors and year from the journal page.)
+*Landslides.* DOI: 10.1007/s10346-021-01704-7. (Add the authors and year from the journal page.) **Deferred to Day 18 (Wed 30 Dec).** Read selectively: the introduction, the threshold-estimation methods (the skill score), the robustness and sampling-variation part, and the conclusions. Skip the synthetic-data simulation.
 
 | Field | Notes |
 |---|---|
@@ -47,18 +47,33 @@
 | Relation to my project (difference, and what I could reuse) | |
 | Key criticism | |
 
-**Status:** not completed. Read selectively on Day 19; fill the table only after checking the paper.
-
 ---
 
-## Gap statement (to write on Day 20)
+## Papers to read next (Day 17 (Tue 29 Dec), other strands)
+
+| Priority | Paper or topic | Why | Link |
+|---|---|---|---|
+| High | Extreme weather should be defined according to impacts on climate-vulnerable communities | Impact-based thresholds built with logistic regression (Nairobi informal settlements) | https://pmc.ncbi.nlm.nih.gov/articles/PMC12360233/ |
+| High | Pathways and pitfalls in extreme event attribution (Climatic Change) | How event definitions are chosen in attribution studies | https://link.springer.com/article/10.1007/s10584-021-03071-7 |
+| High | Threshold effects of extreme weather events on cereal yields in India (Climatic Change) | Objective thresholds against an impact, in India | https://link.springer.com/content/pdf/10.1007/s10584-021-03051-x.pdf |
+| High | Vegetation responses to hydrological extremes (Biogeosciences) | How NDVI responds to dry and wet extremes | https://bg.copernicus.org/articles/23/5117/2026/ |
+| Medium | IPCC SREX, Chapter 3 | Background: duration and area matter for impacts | https://www.ipcc.ch/site/assets/uploads/2018/03/SREX-Chap3_FINAL-1.pdf |
+| Medium | Pitfalls in diagnosing temperature extremes | Problems of percentile-based definitions | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10948863/ |
+| Medium | Modified heavy-rainfall index and MODIS NDVI for vegetation stress (Remote Sensing) | Closest data setup: rainfall extreme index with NDVI | https://www.mdpi.com/2072-4292/18/5/768 |
+| Medium | Ecosystem productivity and extreme climate conditions across Indian basins (Scientific Reports, 2019) | Impact of extremes on Indian vegetation | https://www.nature.com/articles/s41598-019-55067-0 |
+| To find | Naga Rajesh et al.: long-term relationships of MODIS NDVI with rainfall, land surface temperature, soil moisture and groundwater storage over the monsoon core region of India | Same data pairing in India | (search for the exact citation) |
+| To find | IISc (Chakraborty group): rainfall extremes defined with spatially collocated events on IMD data | The definition changes the conclusions, in India | (search for the exact citation) |
+
+## Search log
+
+| When | Query | Outcome |
+|---|---|---|
+| Dec 2026 | impact-based definition of extreme events optimal threshold selection climate extremes | OPT paper; impact-based threshold studies; WWA definitions |
+| Dec 2026 | rainfall intensity-duration thresholds landslides ROC optimal threshold true skill statistic calibration | The landslide threshold literature (Paper 2 and relatives) |
+| Dec 2026 | vegetation response to extreme rainfall events NDVI India monsoon threshold event definition | Vegetation and extremes studies; India NDVI studies |
+
+## Gap statement (to write on Day 18 (Wed 30 Dec))
 
 *One paragraph: what is known, what is not, and what this project adds.*
 
-## Papers to read next
-
-- Paper 2 (above).
-- Broader impact-based extreme-event literature (Day 18).
-- Check the reconstructed Zhao equations directly against the published paper before citing them.
-
-See [timeline](timeline.md) for current target dates.
+Draft thoughts so far: the broad idea is not new (impact-based thresholds exist in several fields; optimised thresholds exist in climate extremes without impacts and in landslides with impacts). Not yet found: a joint optimisation of threshold, duration, spatial extent and lag against a gridded vegetation response for monsoon rainfall, validated on held-out years and compared with the percentile rule. This is a hypothesis, not a finding.
