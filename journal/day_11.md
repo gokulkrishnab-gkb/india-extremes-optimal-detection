@@ -39,9 +39,9 @@ Date done:
   Full set of 614 granules = 58.3 GB.
 - AppEEARS: does NOT list MOD13C1 (the 0.05 degree product). It lists MOD13A1 (500 m),
   MOD13A2 (1 km), MOD13A3 (1 km monthly) and MOD13Q1 (250 m).
-- MOD13A2.061 (1 km, 16-day) is in AppEEARS and has 11 layers, including
-  pixel_reliability and composite_day_of_the_year. Output formats: ____ (check)
-
+- MOD13A2.061 (1 km, 16-day) is in AppEEARS and has 11 layers. Confirmed present:
+  _1_km_16_days_NDVI, pixel_reliability, composite_day_of_the_year. Output formats: ____ (check)
+  
 ### Decision (to settle on Day 13)
 Same NDVI source. Two ways to get it:
 A. MOD13C1 whole files from Earthdata: about 19 GB for the monsoon-season files, HDF4 format.
