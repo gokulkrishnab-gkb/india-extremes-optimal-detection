@@ -7,7 +7,7 @@
 | # | Paper | Topic | Relevance (high / medium / low) | Read on | Detailed notes |
 |---|---|---|---|---|---|
 | 1 | Zhao, Horvat and Gao (2025), *Environ. Res. Lett.* 20, 024048 | Optimal thresholds for extreme events, defined by occurrence rate | High (closest in climate extremes; states the "do not mix definitions with impacts" principle) | Day 9 | `docs/papers/zhao2025_opt.md` |
-| 2 | Landslide rainfall thresholds paper, *Landslides* (DOI 10.1007/s10346-021-01704-7) | Thresholds optimised against impacts | | | |
+| 2 | Landslide rainfall thresholds paper, *Landslides* (DOI 10.1007/s10346-021-01704-7) | Thresholds optimised against impacts | | Pending (planned Day 19) | |
 
 ---
 
@@ -47,13 +47,18 @@
 | Relation to my project (difference, and what I could reuse) | |
 | Key criticism | |
 
+**Status:** not completed. Read selectively on Day 19; fill the table only after checking the paper.
+
 ---
 
-## Gap statement (to write on Day 11)
+## Gap statement (to write on Day 20)
 
 *One paragraph: what is known, what is not, and what this project adds.*
 
 ## Papers to read next
 
-- Paper 2 (above)
-- 
+- Paper 2 (above).
+- Broader impact-based extreme-event literature (Day 18).
+- Check the reconstructed Zhao equations directly against the published paper before citing them.
+
+See [timeline](timeline.md) for current target dates.

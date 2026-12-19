@@ -1,49 +1,99 @@
-# Timeline
+# Research timeline
 
-**Assumptions:** about 1 hour a day, one task per day, one code cell most days. Sundays are rest days and are not numbered. Dates are targets: if a day slips, everything after it slips by the same amount. The timeline was re-based at Milestone 1: **Day 8 = Mon 14 Dec 2026**.
+**Last reset:** 19 December 2026  
+**Progress confirmed:** Days 1–10 complete. Day 11 is the next task.
 
-## Phase A: The baseline (Days 1 to 8): done
+## Scheduling rules
+
+- Plan for about one hour per working day and one main task per day.
+- Sundays are rest days and are not numbered. 25 December and 1 January are also set aside as planned breaks. Days denote study sessions, not elapsed calendar days.
+- Dates are targets, not deadlines. If a task slips, move all later dates by the same number of working days.
+- Do not mark a task complete until its work and journal entry are actually complete.
+- The day numbers below are the single source of truth. Other project documents should refer to this file rather than maintain separate schedules.
+
+## Phase A — IMD rainfall baseline (Days 1–8): complete
+
+Milestone 1 was committed on 14 December 2026. Individual completion dates are recorded in the journal and Git history, not inferred from a planned schedule.
 
 | Day | Topic |
-|---|---|
+|---:|---|
 | 1 | Wet days per land cell |
-| 2 | 95th percentile threshold maps, all days vs wet days |
+| 2 | 95th-percentile threshold maps: all days versus wet days |
 | 3 | Closure test of the definition |
 | 4 | Extreme days per season per cell |
-| 5 | Map of extreme days, and the link to wet-day frequency |
-| 6 | All-India trend with its uncertainty |
-| 7 | Trend in every cell, and multiple testing |
-| 8 | **Milestone 1: baseline complete** (write-up, README, profile README, CV) |
+| 5 | Map of extreme days and relationship to wet-day frequency |
+| 6 | All-India trend and uncertainty |
+| 7 | Per-cell trends and multiple-testing check |
+| 8 | **Milestone 1: IMD baseline complete** |
 
-## Phase B: Literature, targets and impact data (Days 9 to 21)
+## Phase B — Literature, MODIS/NDVI and impact-target design (Days 9–24)
 
-| Day | Date | Topic |
-|---|---|---|
-| 9 | Tue 15 Dec | Read one background paper |
-| 10 | Wed 16 Dec | Literature 1: papers on impact-based and optimised extreme definitions (with Claude) |
-| 11 | Thu 17 Dec | Literature 2, and **search application deadlines for target groups** (with Claude) |
-| 12 | Fri 18 Dec | Verify 5 group pages; draft the outreach email |
-| 13 | Sat 19 Dec | Create Copernicus CDS and NASA Earthdata accounts |
-| 14 | Mon 21 Dec | Concept day: vegetation index (NDVI) |
-| 15 | Tue 22 Dec | Small NDVI download test |
-| 16 | Wed 23 Dec | NDVI processing |
-| 17 | Thu 24 Dec | NDVI anomalies |
-| 18 | Fri 25 Dec | First look: rainfall vs NDVI |
-| 19 | Sat 26 Dec | **Milestone 2: decide the impact target** |
-| 20 | Mon 28 Dec | Finalise CV and README |
-| 21 | Tue 29 Dec | **Send first outreach emails** |
+| Day | Date | Main task | Expected output |
+|---:|---|---|---|
+| 9 | Complete; journal committed 16 Dec 2026 | Read Zhao, Horvat and Gao (2025), OPT paper | Journal notes and literature log |
+| 10 | Complete; journal committed 19 Dec 2026 | Learn NDVI and compare MODIS vegetation products | Product choice and open questions recorded |
+| 11 | Mon 21 Dec 2026 | Create NASA Earthdata account; inspect MOD13C1 V6.1 file size and India-subsetting options; test one file | Access and one test file, or documented blocker |
+| 12 | Tue 22 Dec 2026 | Review urgent advertised opportunities and verify target-group pages | Deadline list and prioritised outreach shortlist |
+| 13 | Wed 23 Dec 2026 | Obtain a manageable MOD13C1 India subset; inspect NDVI grid and coordinates | Repeatable subset/download procedure and grid sketch |
+| 14 | Thu 24 Dec 2026 | Inspect quality flags, fill values and scaling; aggregate valid NDVI onto the IMD grid | Clean regridded test subset; document coverage and weighting |
+| 15 | Sat 26 Dec 2026 | Match daily IMD rainfall to actual MODIS composite windows | Counts of extreme days and rainfall summaries per window; check boundaries |
+| 16 | Mon 28 Dec 2026 | Construct NDVI anomalies from matching seasonal composite periods; define lagged comparison | Anomaly method, lag design and first aligned samples if ready |
+| 17 | Tue 29 Dec 2026 | Make first exploratory rainfall–NDVI lagged comparison; continue subset processing if needed | Exploratory plot/table; no causal claim |
+| 18 | Wed 30 Dec 2026 | Review broader literature on impact-based extreme-event thresholds | Literature notes and comparison with Zhao |
+| 19 | Thu 31 Dec 2026 | Read Paper 2 (landslide rainfall thresholds) selectively | Complete literature-log entry |
+| 20 | Sat 2 Jan 2027 | Write the gap statement and revisit Zhao equations and search-space criticism | Carefully qualified related-work and gap statement |
+| 21 | Mon 4 Jan 2027 | Assess data quality, sign of vegetation response and proposed impact definition | Proposed target and limitations, informed by exploratory evidence |
+| 22 | Tue 5 Jan 2027 | **Milestone 2: impact target and matching design decided** | Documented target, sample comparison and limitations; defer if not yet defensible |
+| 23 | Wed 6 Jan 2027 | Update project README, profile README and CV only where supported by completed work | Consistent public-facing project summary |
+| 24 | Thu 7 Jan 2027 | Final outreach check and send first carefully targeted emails | Record dates, recipients and next actions in outreach log |
 
-## Phase C onward (coarse targets)
+### Important NDVI matching note
+
+IMD rainfall is daily on a 0.25° grid. MODIS MOD13C1 NDVI is a 16-day composite on a 0.05° climate-modelling grid. The initial plan is to aggregate NDVI spatially onto the IMD grid and aggregate daily rainfall into the same 16-day windows. Then compare an extreme-rainfall summary in one window with NDVI anomalies in the following window or windows. Use the actual product composite start/end dates (including shortened end-of-year periods), not an arbitrary resample from 1 January. Check the rainfall-day convention before claiming precise alignment.
+
+A nominal 0.25° cell covers roughly 5 × 5 MODIS pixels, but the grids do not align exactly. Do not assume that taking literal 5 × 5 blocks is correct. Investigate area-overlap-weighted aggregation of valid pixels, recording coverage and masking, or another documented regridding method. A MODIS composite is not necessarily the mean of all daily observations in that window.
+
+A 16-day NDVI composite cannot resolve the exact timing of rainfall within that 16-day period. Record this as a temporal-resolution limitation. NDVI is a greenness proxy, not a direct measurement of vegetation damage, water stress or crop yield.
+
+## Phase C — Event definition and first comparison (Days 25–49)
+
+Before developing the genuinely novel optimisation, decide what to keep in a private repository until the preprint. Keep public learning and baseline work available; do not publish unpublished novel methods prematurely. Freeze a year-based training/validation/test protocol before tuning; compute climatologies, thresholds and other fitted transformations on training years for the held-out evaluation.
 
 | Days | Dates | Work | Milestone |
 |---|---|---|---|
-| 22-46 | Wed 30 Dec - Wed 27 Jan | Event-definition function, train and test years, scoring, scan of thresholds | Day 46 (Wed 27 Jan): **M3, first optimised-vs-baseline result** |
-| 47-71 | Thu 28 Jan - Thu 25 Feb | Robustness (season window, wet-day cutoff, second rainfall dataset), ML baseline, uncertainty | Day 71 (Thu 25 Feb): **M4, figures frozen** |
-| 72-89 | Fri 26 Feb - Thu 18 Mar | Draft the paper, post preprint to arXiv | Day 89 (Thu 18 Mar): **M5, preprint** |
-| After | April onward | Submit to a journal, send the preprint link to groups, apply | |
+| 25–36 | Fri 8 Jan 2027 – Thu 21 Jan 2027 | Define candidate rainfall events; specify threshold, duration, spatial extent and lag; build a transparent event-definition function | Reproducible candidate definitions |
+| 37–43 | Fri 22 Jan 2027 – Fri 29 Jan 2027 | Define training/held-out years and a detection-skill or figure-of-merit strategy; avoid tuning on the test years | Validation and scoring plan |
+| 44–49 | Sat 30 Jan 2027 – Fri 5 Feb 2027 | Run a first controlled scan of candidate definitions and compare against the percentile baseline; assess search-space sensitivity and the look-elsewhere effect without tuning on held-out years; identify plausible target journal and check its policy | **Milestone 3: first optimised-versus-baseline result (5 Feb)** |
 
-## Honest notes
-- A first research project in a new field usually slips. Expect to move dates by a few weeks.
-- Many European groups are closed between Christmas and about 6 January. It is fine to send the first outreach emails on Mon 4 Jan instead of the date above.
-- Application deadlines may fall before the preprint exists. Do not wait for the paper to start applying; the repository and journal are evidence of work.
-- If M3 shows no gain over the baseline, that is still a result worth writing up as a methods comparison.
+## Phase D — Robustness, ML comparison and uncertainty (Days 50–74)
+
+| Days | Dates | Work | Milestone |
+|---|---|---|---|
+| 50–60 | Sat 6 Feb 2027 – Thu 18 Feb 2027 | Robustness to season window, wet-day cutoff, spatial/temporal choices, and alternative rainfall data; verify IMD documentation and cross-check suspicious dates with GPM IMERG and ERA5 (account for rainfall-day conventions) | Robustness results |
+| 61–67 | Fri 19 Feb 2027 – Fri 26 Feb 2027 | Build a modest, carefully validated ML baseline; compare fairly with the statistical method | ML comparison |
+| 68–74 | Sat 27 Feb 2027 – Sat 6 Mar 2027 | Uncertainty with dependence-aware resampling or other justified method, sensitivity, held-out evaluation and final figure checks | **Milestone 4: figures frozen (6 Mar)** |
+
+## Phase E — Writing and preprint preparation (Days 75–92)
+
+| Days | Dates | Work | Milestone |
+|---|---|---|---|
+| 75–82 | Mon 8 Mar 2027 – Tue 16 Mar 2027 | Draft methods, data, results and limitations | Complete first manuscript draft |
+| 83–88 | Wed 17 Mar 2027 – Tue 23 Mar 2027 | Internal revision, references, reproducibility and figure checks | Submission-ready draft |
+| 89–92 | Wed 24 Mar 2027 – Sat 27 Mar 2027 | Final revision, licence and CITATION.cff, versioned release and archived DOI (e.g. Zenodo) where appropriate; preprint preparation | **Milestone 5: preprint target (27 Mar)** |
+
+## After the preprint
+
+- Submit to a suitable journal after checking scope and standards.
+- Send the preprint to relevant groups and apply for suitable PhD/postdoctoral opportunities.
+- Keep application deadlines in `docs/targets_and_outreach.md`; deadlines may be earlier than the preprint.
+- Do not delay an application solely because the paper is not yet a preprint if the opportunity is suitable and the existing research work is relevant.
+
+## Honest project-management notes
+
+- These are planning targets, not guaranteed completion dates. A new research domain often takes longer than expected.
+- If a day slips, preserve the task order and shift later dates; do not silently renumber completed work.
+- A null or negative result is still scientifically useful if the comparison is rigorous and honestly reported.
+- Do not describe planned NDVI, ERA5, GPM, optimisation or ML work as completed.
+- If data access or QA blocks Days 13–17, finish the prerequisite before claiming later analyses; postpone Milestone 2 rather than forcing a result.
+- Keep the remaining IMD diary verification checklist open (Pai et al. citation, interpolation, station count, day convention, Mumbai station peak, suspicious values).
+- Application deadlines are independent of research milestones. Handle urgent opportunities as soon as they are verified.
