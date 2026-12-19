@@ -34,27 +34,26 @@ Date done:
   </tbody>
 </table>
 
-<h3>Estimated download size</h3>
+### Subsetting options
+- Earthdata Search, MOD13C1: no. "No customization options are available"; only whole global files.
+  Full set of 614 granules = 58.3 GB.
+- AppEEARS: does NOT list MOD13C1 (the 0.05 degree product). It lists MOD13A1 (500 m),
+  MOD13A2 (1 km), MOD13A3 (1 km monthly) and MOD13Q1 (250 m).
+- MOD13A2.061 (1 km, 16-day) is in AppEEARS and has 11 layers, including
+  pixel_reliability and composite_day_of_the_year. Output formats: ____ (check)
 
-<table>
-  <thead>
-    <tr><th>Case</th><th>Files</th><th>Size</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Whole year, 20 years, global</td><td>23 &times; 20 = 460</td><td>about 45 GB</td></tr>
-    <tr><td>Monsoon season plus a few windows either side (about 10 per year), global</td><td>about 200</td><td>about 20 GB</td></tr>
-    <tr><td>India subset, if the site allows it</td><td>same files</td><td>much smaller (to be checked)</td></tr>
-  </tbody>
-</table>
+### Decision (to settle on Day 13)
+Same NDVI source. Two ways to get it:
+A. MOD13C1 whole files from Earthdata: about 19 GB for the monsoon-season files, HDF4 format.
+B. MOD13A2 from AppEEARS, cropped to India: small download, quality layer usable per pixel
+   before averaging; we average to the 0.25 degree rainfall grid ourselves.
+Leaning towards B. Not tested yet.
 
-<h3>Things to watch</h3>
+### What I learned
+- MOD13C1 is MOD13A2 averaged to a coarse grid. Same measurement, different resolution.
+- A site that offers a product does not always offer cropping for it.
+- Always check file size and options before downloading.
 
-<ul>
-  <li>The quality numbers in the metadata (28% missing, 70% interpolated) describe the whole globe, including ocean and ice. They say little about India. I will check the quality layer myself on Day 14.</li>
-  <li>HDF4 may need an extra Python package, or the subset may need to come as GeoTIFF or NetCDF. Nothing installed yet.</li>
-</ul>
-## Confusions and questions to ask
-- 
 
 ## Tomorrow (Day 12)
 Search application deadlines and verify group pages, with Claude. Bring the five real job or PhD adverts if you can find any, and note what each one asks for.
