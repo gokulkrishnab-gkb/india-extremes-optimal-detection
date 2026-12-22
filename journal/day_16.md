@@ -4,7 +4,7 @@ Date: Mon 21 and Tue 22 Dec 2026
 
 ## In one paragraph
 
-Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved. I then compared monsoon rainfall with the detrended NDVI: all-India r = +0.78, so NDVI does respond to monsoon rain, but cell by cell the response is regional (median r 0.18) and disappears in the wettest third of the country. Finally, with a fixed top-5% rule for heavy 16-day rain in the drier two-thirds of India, NDVI is slightly greener one window later (+0.011 per year, 17 of 20 years positive), which is the baseline number the project has to beat.
+Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved. I then compared monsoon rainfall with the detrended NDVI: all-India r = +0.78, so NDVI does respond to monsoon rain, but cell by cell the response is regional (median r 0.18) and disappears in the wettest third of the country. Finally, with a fixed top-5% rule for heavy 16-day rain in the drier two-thirds of India, NDVI is slightly greener one window later (+0.011 per year, 17 of 20 years positive), which is the baseline number the project has to beat. A dose-response check then showed that the response rises up to about the 75th percentile of rain and is flat above it, so extremes are not special for NDVI, and the fixed 95th percentile looks like a poor cut for this proxy.
 
 ## 1. What I did
 
@@ -24,6 +24,9 @@ flowchart TD
     L --> M["Rain in 16-day windows<br/>aligned to the composite day numbers"]
     M --> N["Heavy window = cell's own top 5%<br/>NDVI anomaly in the same and the next window"]
     N --> O["Within-year comparison<br/>next window +0.0109, 17 of 20 years positive"]
+    O --> P["Dose-response by rain percentile<br/>rises up to the 75th percentile,<br/>flat above it"]
+    P --> Q["Implication<br/>NDVI tracks rain adequacy and drought,<br/>extremes are not special"]
+    style Q fill:#fff4d6,stroke:#b8860b,color:#000
     style E fill:#fff4d6,stroke:#b8860b,color:#000
 ```
 
@@ -134,6 +137,28 @@ All-India mean anomaly of the late-season composites, per year:
 - **Remaining caveats:** heavy windows are often neighbours of other rainy windows, so the effect may reflect the whole wet spell and not the single extreme burst; this is not yet tested. Two windows were tested, so the p-values are slightly optimistic. Nothing was tuned yet, so there is no selection effect from the fixed rule.
 - **The baseline number:** the fixed top-5% rule gives +0.0109 (SE 0.0024) one window later. A better event definition has to beat this on held-out years.
 
+### Dose-response: does the response grow with the rain?
+
+- **What:** every monsoon window in the region is put in a bin by its rainfall percentile within the cell. For each bin, the mean NDVI anomaly in the next window, minus that year's average anomaly (so wet years cannot favour any bin), averaged over the 20 years.
+- **Result:**
+
+| Rain in the window (cell's own percentile) | Windows | Next-window NDVI anomaly | SE |
+|---|---|---|---|
+| below 50% | 232,371 | -0.0100 | 0.0009 |
+| 50 to 75% | 115,424 | +0.0073 | 0.0010 |
+| 75 to 90% | 69,279 | +0.0142 | 0.0012 |
+| 90 to 95% | 23,093 | +0.0142 | 0.0019 |
+| 95 to 99% | 16,495 | +0.0123 | 0.0021 |
+| top 1% | 6,598 | +0.0084 | 0.0032 |
+
+- **Reading:** NDVI climbs steeply from below-median rain to the 75th percentile (about 0.024), then stays flat. The top 1% is slightly lower, but it differs from the 90 to 95% bin by only about 1.6 SE, so it is a hint, not a finding.
+- **What it means:**
+  - The vegetation response is mostly about whether rain is adequate or not. Beyond about the 75th percentile, more rain adds no more greening.
+  - The +0.011 baseline from the top-5% rule was largely a wet-enough-against-too-dry contrast, because the "other" group includes the below-median windows near -0.010.
+  - A fixed 95th-percentile cut looks like a poor choice for NDVI. A threshold near the 75th percentile would capture many more events with the same response. The optimisation is meant to find exactly this kind of thing, but it has not been run yet.
+  - NDVI may be a good proxy for rain adequacy and drought but a weak one for damage from extreme rain. Flood or waterlogging damage may need another proxy. This matters for the Milestone 2 impact target.
+- **Caveats:** the top 1% has only 1 to 2 windows per cell, so it is noisy; NDVI saturates in dense vegetation, which could flatten the curve (guess); the lowest bin mixes zero-rain and low-rain windows; the same fixed region and mask are used throughout (strict mask and all-cells checks still to do).
+
 ## 3. What I learned
 
 - A trend in the data can come from several causes at once, and a map and a by-season test can narrow them without settling them.
@@ -147,6 +172,8 @@ All-India mean anomaly of the late-season composites, per year:
 - A pooled comparison can look strong and still be misleading when the samples are not independent and a confounder (wet years) is present. Comparing within each year fixed both.
 - Cloud hides the same-window NDVI exactly when it rains hardest; the next window is cleaner.
 - The result of a fixed, untuned rule is the baseline against which any optimised definition is judged.
+- A binned look at the response (dose-response) can show that the thing you set out to measure (extremes) is not what the data responds to.
+- A proxy has to match the question: NDVI follows rain adequacy and drought, and may not follow damage from extremes.
 - (Add your own lines here.)
 
 ## 4. Decisions and open questions
@@ -160,12 +187,12 @@ All-India mean anomaly of the late-season composites, per year:
 | Where does NDVI respond to rain? | Dry and rain-fed regions (median r +0.42 in the driest third), not in the wettest third |
 | Analysis region | Decided: driest two-thirds by mean JJAS rain (up to 958 mm), 3309 cells. A check with all cells is still to do. |
 | Does NDVI respond to heavy-rain windows? | Yes, a little: +0.0109 (SE 0.0024) one window later, 17 of 20 years positive |
+| Are extremes special for NDVI? | No. The response rises to about the 75th percentile and is flat above (top 1% slightly lower, within noise). |
 | Does NDVI availability depend on rainfall? | Yes in the same window (0.72 heavy against 0.86 other); no in the next window (0.85 against 0.86) |
-| Does NDVI availability depend on rainfall? | Open (from Day 15) |
 
 ## 5. Next (rest of Day 16)
 
-- Dose-response check: mean NDVI anomaly one window later against the rain level (bins of the cell's own rainfall percentile). Is the response steady, or do only the extremes matter?
+- Decide how to reframe: NDVI as a proxy for rain adequacy and drought, or add a proxy for damage from extremes. This feeds the Milestone 2 impact target.
 - Check the central India patch against the number of valid years.
 - Repeat the heavy-window comparison for all cells and for the strict mask (sensitivity).
 - Then Day 17 to 19: literature gap and the Milestone 2 impact target.
