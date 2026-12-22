@@ -4,7 +4,7 @@ Date: Tue 22 Dec 2026
 
 ## In one paragraph
 
-I ran four searches (impact-based event definitions, vegetation response to monsoon rain in India, sensitivity of extreme-event definitions, and the greening of India). I read search snippets and abstracts, not the full papers, so everything below is a first pass to be checked by reading. The main points: (1) published work already finds that vegetation responses to wet extremes are mixed and not driven by severity, which agrees with our dose-response result; (2) the Indian greening trend is documented and mostly attributed to irrigation and cropland management, which agrees with our "second layer"; (3) several papers say the choice of extreme definition changes the results and that statistical extremes need not be impactful, but I did not find anything that optimises the definition against a satellite impact signal with held-out validation. That is a tentative gap, not yet a confirmed one.
+I ran four searches (impact-based event definitions, vegetation response to monsoon rain in India, sensitivity of extreme-event definitions, and the greening of India). I read search snippets and abstracts, not the full papers, so everything below is a first pass to be checked by reading. The main points: (1) published work already finds that vegetation responses to wet extremes are mixed and not driven by severity, which agrees with our dose-response result; (2) the Indian greening trend is documented and mostly attributed to irrigation and cropland management, which agrees with our "second layer"; (3) several papers say the choice of extreme definition changes the results and that statistical extremes need not be impactful, but I did not find anything that optimises the definition against a satellite impact signal with held-out validation. That is a tentative gap, not yet a confirmed one. A second round of four searches (same day) found that calibrating rainfall thresholds against recorded impacts is an established idea in landslide, flood and crop-yield work, so the gap is narrower than first stated: it is the combination with satellite vegetation response over India, several event parameters at once, and held-out validation.
 
 ## 1. What I did
 
@@ -44,6 +44,28 @@ flowchart TD
 
 What would make this wrong: a paper that already does this, perhaps in another field (for example rainfall thresholds for landslides or floods calibrated against recorded impacts) or under different words (skill-based thresholds, impact-based forecasting). I have not searched those yet.
 
+## 3b. Second round: the neighbouring fields
+
+| Field | Source | What it says (snippet or abstract) | How it relates to us |
+|---|---|---|---|
+| Landslide thresholds | [Xiao et al., EGUsphere 2026 preprint](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1608/egusphere-2026-1608.pdf) | Rainfall thresholds optimised with ROC analysis against recorded typhoon-induced landslides. | Same logic as ours (tune the cut against an impact), different impact and region. |
+| Landslide thresholds | [Validation procedure paper (CNR)](https://iris.cnr.it/retrieve/f4135d70-5f47-4df6-9052-2f46f495fed8/prod_298650-doc_85493.pdf) (authors not captured) | Optimal thresholds chosen with contingency tables, skill scores and ROC, with the choice depending on the aim of the warning system. | The closest methodological template: score a threshold by hits against false alarms. |
+| Landslide thresholds | [Natural Hazards 2025](https://link.springer.com/article/10.1007/s11069-025-07835-7) | How the definition of a rainfall event (such as the minimum time between events) changes the estimated thresholds. | Event definition is itself a source of uncertainty, as in our plan. |
+| Flood damage | [Water 2022](https://www.mdpi.com/2073-4441/14/6/994) | ROC-based threshold selection for the probability of flood damage measured by insurance claims. | Another impact-calibrated rainfall threshold. |
+| Crop yield, India | [Threshold effects of extreme weather events on cereal yields in India](https://link.springer.com/content/pdf/10.1007/s10584-021-03051-x.pdf) (Climatic Change; year taken from the DOI) | A threshold model on district-level data for 1966 to 2011 objectively identifies thresholds (using SPEI) beyond which cereal yields change. | The closest India study: objective thresholds against an impact. It uses yields and SPEI, not rainfall events and satellite NDVI. |
+| Crop yield | [Bogenreuther et al.](https://epub.uni-bayreuth.de/8863/1/1-s2.0-S0168192325004551-main.pdf) | Thresholds for extremes are often applied without justification; absolute thresholds explained crop yield variability better than relative ones. | A hint that percentile (relative) cuts may not be the best choice. |
+| Impact-based definitions | [Alencar et al., EGU 2023](https://meetingorganizer.copernicus.org/EGU23/EGU23-13284.html) | A framework that first identifies which dry-spell duration, threshold and seasonality are critical to crop yield. | Same spirit as optimising duration and threshold against an impact. |
+| Optimal thresholds | [Zhao, Horvat and Gao 2025, Environmental Research Letters](https://doaj.org/article/8c39f0ab36c14cfc9a1bb2e9ebb5cd08) | The Optimal Path Threshold method finds thresholds for events at specific severity levels by dynamic programming. | Already in `docs/papers/`. As far as the abstract says, it addresses consistency across event types, not calibration against an impact. |
+| Event detection | [HESS 2026](https://hess.copernicus.org/articles/30/7083/2026/) | Clustering (DBSCAN) to detect heat and precipitation events in space and time; notes inconsistent event definitions. | Relevant to the spatial-extent part of the definition. |
+| India vegetation and extremes | [EGU 2026 abstract](https://meetingorganizer.copernicus.org/EGU26/EGU26-635.html) | Rising GPP across India, driven by monsoon-season productivity; wet anomalies strongly enhance productivity; positive coupling with precipitation extremes. | The closest India result on extreme rain and vegetation, using GPP; the text I saw was cut off, so read the full abstract. |
+| India NDVI and monsoon | [Climate Dynamics 2022](https://link.springer.com/article/10.1007/s00382-022-06426-7) | Interannual NDVI variability against Indian summer monsoon rainfall for 2001 to 2020, and more vegetation in the northwest and Indo-Gangetic plain over the last two decades. | The same period as ours; agrees with the northwest greening we saw. |
+
+### Gap statement v1 (tentative)
+
+> Tuning a rainfall threshold against recorded impacts, with skill scores or ROC, is established for landslides, floods and cereal yields, and several studies show that event definitions change results. To my search so far, I have not found a study that does this for Indian monsoon rainfall against a gridded satellite vegetation response, treating threshold, duration, spatial extent and lag together, and validating on held-out years.
+
+What this means honestly: the idea of optimising a threshold against an impact is not new. The possible contribution is the transfer to a gridded satellite impact signal over India, with several event parameters and a held-out-year design, plus our finding about the shape of the NDVI response. That is a more modest claim than "nobody has optimised event definitions".
+
 ## 4. What this changes
 
 - Our dose-response result (flat above about the 75th percentile) is consistent with the literature's mixed response to wet extremes. It does not contradict anything I found.
@@ -54,7 +76,7 @@ What would make this wrong: a paper that already does this, perhaps in another f
 
 - I read snippets and abstracts, not the full papers. Claims about each paper should be checked in the paper.
 - I did not capture the authors or title of the Biogeosciences paper. Check them before citing.
-- The searches covered four topics. The gap claim needs more: skill-based or ROC-calibrated rainfall thresholds, impact-based forecasting, and optimal detection (Zhao et al. 2025 is already in `docs/papers/`).
+- The second round covered skill-based thresholds, crop-yield thresholds and optimal detection. The gap claim still rests on snippets; a full reading of the closest papers (the India cereal-yield threshold paper, the ROC validation paper, Zhao et al. 2025) is needed before it goes in the README.
 
 ## 6. Update and commit
 
@@ -72,5 +94,6 @@ git push
 ## 7. Next
 
 - Read the Biogeosciences paper in full (closest to our finding) and one India NDVI-rain paper.
-- Run a second search round: threshold calibration against impacts (ROC or skill scores), impact-based forecasting, and optimal detection.
+- Second search round: done (section 3b). Possible third round: satellite vegetation anomalies as an impact label for events; vegetation lag after rain.
+- For Milestone 2, check whether district-level crop yield data for India exist and are usable, as an impact target that responds to damage.
 - Then Day 18: refine the gap statement. Day 19: Milestone 2 (impact target).
