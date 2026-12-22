@@ -1,10 +1,10 @@
-# Day 16: The NDVI trend, and removing it
+# Day 16: The NDVI trend, and the first look at rain against NDVI
 
-Date: Mon 21 Dec 2026 (part 1; the rainfall comparison is added when it is done)
+Date: Mon 21 and Tue 22 Dec 2026
 
 ## In one paragraph
 
-Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved.
+Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved. I then compared monsoon rainfall with the detrended NDVI: all-India r = +0.78, so NDVI does respond to monsoon rain, but cell by cell the response is regional (median r 0.18) and disappears in the wettest third of the country.
 
 ## 1. What I did
 
@@ -17,6 +17,10 @@ flowchart TD
     E --> F["Detrend per cell and per season part<br/>subtract slope times year minus 2010.5"]
     F --> G["Check<br/>all-India slope is zero by construction<br/>year ranking looks more sensible"]
     G --> H["Saved<br/>ndvi_anomaly_loose_detrended.nc"]
+    H --> I["All-India check<br/>JJAS rain against NDVI per year<br/>r = +0.78"]
+    I --> J["Per-cell correlation map<br/>strong in dry rain-fed regions<br/>weak in central India and the wet regions"]
+    J --> K["By rainfall regime<br/>driest third +0.42<br/>wettest third -0.01"]
+    K --> L["Decision to make<br/>choose the analysis region from climatology,<br/>not from the correlation"]
     style E fill:#fff4d6,stroke:#b8860b,color:#000
 ```
 
@@ -73,12 +77,41 @@ All-India mean anomaly of the late-season composites, per year:
 - **More informative:** the values now scatter around zero between about -0.02 and +0.025, with no drift. The lowest years are 2002, 2018, 2015, 2004 and 2014; the highest are 2010, 2003 and 2011. From memory, 2002, 2014 and 2015 were weak-monsoon years and 2003, 2010 and 2011 normal or good. This is not verified, and 2018 is a surprise I cannot explain yet.
 - **Saved:** `data/ndvi_imd/ndvi_anomaly_loose_detrended.nc` (240 composites, 129 by 135).
 
+### Rainfall against NDVI, all-India
+
+- **What:** JJAS rainfall total per year (mean over land cells) against the detrended late-season NDVI anomaly (same composites as before), 20 points.
+- **Result:** Pearson r = +0.78 (p = 4.3e-05), Spearman rho = +0.80 (p = 2.4e-05).
+- **Reading:** the driest years (2002, then 2009, 2014, 2004, 2015) have the lowest NDVI and the wettest (2010, 2011, 2003, 2007, 2020) the highest. 2018 and 2008 lie well below the line (unexplained). 2019 has the most rain but only modest NDVI (guess: saturation, untested).
+- **Check without detrending:** r = +0.65 (p = 0.002). Detrending raised the correlation from 0.65 to 0.78, so it removed noise and did not create the link.
+- **Caveats:** 20 points; a seasonal total, not an extreme; wet years are cloudier, so the NDVI record differs between wet and dry years.
+
+### Rainfall against NDVI, cell by cell
+
+- **What:** the same correlation across the 20 years separately in every land cell with at least 10 valid years.
+- **Result:** median r = +0.18; 70% of cells have r > 0. With 20 years, a single cell needs r of about 0.44 to be significant at the 5% level, so only part of the map carries a convincing signal.
+- **Map:** strong positive in Rajasthan and Gujarat and the Deccan interior, moderate in the Gangetic plain, weak or negative in central India (about 21 to 25°N, 75 to 80°E, near the Day 15 cloud gap, a guess), the northeast, parts of the Himalaya and eastern Bihar and Bengal.
+- **By rainfall regime** (thirds of cells by mean JJAS rainfall, defined independently of r):
+
+| Third | Mean JJAS rain | Median r |
+|---|---|---|
+| Driest | 338 mm | +0.42 |
+| Middle | 767 mm | +0.19 |
+| Wettest | 1445 mm | -0.01 |
+
+- **Reading:** NDVI follows rainfall where water limits growth and shows no response in the wettest regions. Caveat: dry regions also have clearer skies and so cleaner NDVI, so the gradient may partly reflect data quality. The two cannot be separated yet.
+- **Why the all-India r (0.78) is much higher than the median per-cell r (0.18):** averaging many cells cancels local noise and leaves the large-scale rainfall pattern.
+- **A pitfall to avoid:** choosing the cells with high r and then testing the event definition there would select on the outcome and inflate the result. The analysis region should be fixed from climatology (for example mean rainfall) or from data coverage, not from the correlation.
+
 ## 3. What I learned
 
 - A trend in the data can come from several causes at once, and a map and a by-season test can narrow them without settling them.
 - Where a trend appears (which regions, which seasons) is evidence about what causes it.
 - Removing a trend is a trade-off: it removes the confounder and some real signal with it.
 - A check that is true by construction (a zero slope after removing the slope) proves the code, not the science. The ranking of known years is the more useful check.
+- An average over all of India can show a strong link (r = 0.78) that is weak in most single cells (median 0.18). The scale of the analysis matters.
+- Removing the trend raised the correlation (0.65 to 0.78): it took out variation unrelated to rain.
+- Whether NDVI works as an impact proxy depends on the region: it responds in water-limited regions and not in the wettest.
+- Do not choose regions or cells using the outcome. Use something independent, like climatology.
 - (Add your own lines here.)
 
 ## 4. Decisions and open questions
@@ -88,25 +121,28 @@ All-India mean anomaly of the late-season composites, per year:
 | Handle the NDVI trend? | Yes. Remove a straight line per cell and per season part. |
 | Cause of the trend | Open. Likely a mix of crop greening and a broad drift. |
 | Central India negative patch | Open. Probably few good pixels there (to test). |
-| Does the detrended ranking match known monsoon years? | Looks better; to be checked against our own rainfall data |
+| Does the detrended ranking match known monsoon years? | Yes, driest years have the lowest NDVI (r = +0.78 against JJAS rain) |
+| Where does NDVI respond to rain? | Dry and rain-fed regions (median r +0.42 in the driest third), not in the wettest third |
+| Analysis region | Open. Fix a rule from climatology before looking at any event results (decide by Day 19). |
 | Does NDVI availability depend on rainfall? | Open (from Day 15) |
 
 ## 5. Next (rest of Day 16)
 
-- Compare all-India JJAS rainfall of each year with the yearly detrended NDVI value (crude version of the gate: is there any signal?).
+- Decide the region rule (from mean rainfall or coverage, before any event results).
+- Check the central India patch against the number of valid years.
 - Build rainfall in 16-day windows aligned to the real composite dates.
-- First look at rainfall against NDVI anomaly per cell.
+- First look at heavy-rain windows against the NDVI change per cell (the real gate, since so far only seasonal totals were tested).
 
 ## 6. Update and commit
 
 ```bash
 git status
 git add journal docs
-git commit -m "Day 16 (part 1): NDVI trend map, season test, detrending"
+git commit -m "Day 16: NDVI trend, detrending, first look at rain vs NDVI"
 git push
 ```
 
-- Add to `docs/glossary.md`: detrending, confounder.
+- Add to `docs/glossary.md`: detrending, confounder, Pearson and Spearman correlation, selection on the outcome.
 - Add to the data diary: the per-cell, per-season detrending and the trend finding.
 - Notebook `05_ndvi_trend_and_rain.ipynb`: commit it only if Kernel, then Restart and Run All, succeeds.
 - Optional: save the trend map as `figures/ndvi_trend_map.png` and add `![NDVI trend per decade](../figures/ndvi_trend_map.png)` under "The trend per cell".
