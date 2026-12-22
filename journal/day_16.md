@@ -4,7 +4,7 @@ Date: Mon 21 and Tue 22 Dec 2026
 
 ## In one paragraph
 
-Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved. I then compared monsoon rainfall with the detrended NDVI: all-India r = +0.78, so NDVI does respond to monsoon rain, but cell by cell the response is regional (median r 0.18) and disappears in the wettest third of the country.
+Day 15 found a strong upward trend in the NDVI anomaly. Today I mapped it per cell, tested whether it appears in every season, and removed it with a straight-line fit per cell and per season part. The trend is widespread (96% of land cells rise), strongest in the northwest and the Gangetic plain, and present even in the dry pre-monsoon weeks. After removal, the year ranking agrees better with the known monsoon years. The cause of the trend is still unresolved. I then compared monsoon rainfall with the detrended NDVI: all-India r = +0.78, so NDVI does respond to monsoon rain, but cell by cell the response is regional (median r 0.18) and disappears in the wettest third of the country. Finally, with a fixed top-5% rule for heavy 16-day rain in the drier two-thirds of India, NDVI is slightly greener one window later (+0.011 per year, 17 of 20 years positive), which is the baseline number the project has to beat.
 
 ## 1. What I did
 
@@ -20,7 +20,10 @@ flowchart TD
     H --> I["All-India check<br/>JJAS rain against NDVI per year<br/>r = +0.78"]
     I --> J["Per-cell correlation map<br/>strong in dry rain-fed regions<br/>weak in central India and the wet regions"]
     J --> K["By rainfall regime<br/>driest third +0.42<br/>wettest third -0.01"]
-    K --> L["Decision to make<br/>choose the analysis region from climatology,<br/>not from the correlation"]
+    K --> L["Region rule fixed from climatology<br/>driest two-thirds, 3309 of 4964 cells"]
+    L --> M["Rain in 16-day windows<br/>aligned to the composite day numbers"]
+    M --> N["Heavy window = cell's own top 5%<br/>NDVI anomaly in the same and the next window"]
+    N --> O["Within-year comparison<br/>next window +0.0109, 17 of 20 years positive"]
     style E fill:#fff4d6,stroke:#b8860b,color:#000
 ```
 
@@ -102,6 +105,35 @@ All-India mean anomaly of the late-season composites, per year:
 - **Why the all-India r (0.78) is much higher than the median per-cell r (0.18):** averaging many cells cancels local noise and leaves the large-scale rainfall pattern.
 - **A pitfall to avoid:** choosing the cells with high r and then testing the event definition there would select on the outcome and inflate the result. The analysis region should be fixed from climatology (for example mean rainfall) or from data coverage, not from the correlation.
 
+### Rainfall in 16-day windows
+
+- **What:** the sum of daily rainfall over the same day numbers as each composite (composite 193 covers days 193 to 208). Matching by day number handles leap years automatically.
+- **Check:** the all-India mean per window rises from 25 mm (day 113) to a peak of 142 mm (day 193) and falls to 27 mm (day 289). The seven windows from day 161 to day 257 add to about 815 mm, consistent with the JJAS totals.
+
+### First look: heavy-rain windows (the baseline rule)
+
+- **Region rule, fixed before looking at any event result:** cells whose mean JJAS rainfall is in the driest two-thirds (up to 958 mm): 3309 of 4964 cells. The rule is informed by the seasonal-total check (NDVI showed no response in the wettest third), not by any event result.
+- **Heavy window:** 16-day rainfall in the cell's own top 5% of its monsoon windows (days 161 to 257, 140 windows per cell). This gives 24,493 heavy and 438,767 other windows (5.3% heavy).
+- **NDVI availability and mean anomaly (pooled over cells, windows and years):**
+
+| | NDVI available, heavy | NDVI available, other | Mean anomaly, heavy | Mean anomaly, other |
+|---|---|---|---|---|
+| Same window | 0.72 | 0.86 | +0.0093 | -0.0003 |
+| Next window | 0.85 | 0.86 | +0.0120 | -0.0004 |
+
+- **Reading:** during heavy rain about 14 percentage points more cells have no usable NDVI (cloud); one window later the gap is gone. The next window is therefore the cleaner comparison. After heavy rain NDVI is slightly greener than normal, about a fifth to a third of the typical anomaly spread (0.04 to 0.065).
+- **Why the pooled numbers are not enough:** the 24,000 windows are not independent (one monsoon surge covers hundreds of neighbouring cells), and heavy windows are more common in wet years, which are greener anyway (r = 0.78 for the seasonal total).
+- **Within-year comparison** (difference between heavy and other windows within each year, then 20 yearly differences, so wet years cannot favour either group):
+
+| | Mean difference | SE | t | p | Years positive |
+|---|---|---|---|---|---|
+| Same window | +0.0081 | 0.0013 | 6.0 | 8.1e-06 | 18 of 20 |
+| Next window | +0.0109 | 0.0024 | 4.6 | 0.00019 | 17 of 20 |
+
+- **Reading:** the signal survives the wet-year check, so it is not just wet years being greener. In water-limited regions, NDVI is slightly higher after heavy 16-day rain (a plausible reason is relief of water stress; this is a guess).
+- **Remaining caveats:** heavy windows are often neighbours of other rainy windows, so the effect may reflect the whole wet spell and not the single extreme burst; this is not yet tested. Two windows were tested, so the p-values are slightly optimistic. Nothing was tuned yet, so there is no selection effect from the fixed rule.
+- **The baseline number:** the fixed top-5% rule gives +0.0109 (SE 0.0024) one window later. A better event definition has to beat this on held-out years.
+
 ## 3. What I learned
 
 - A trend in the data can come from several causes at once, and a map and a by-season test can narrow them without settling them.
@@ -112,6 +144,9 @@ All-India mean anomaly of the late-season composites, per year:
 - Removing the trend raised the correlation (0.65 to 0.78): it took out variation unrelated to rain.
 - Whether NDVI works as an impact proxy depends on the region: it responds in water-limited regions and not in the wettest.
 - Do not choose regions or cells using the outcome. Use something independent, like climatology.
+- A pooled comparison can look strong and still be misleading when the samples are not independent and a confounder (wet years) is present. Comparing within each year fixed both.
+- Cloud hides the same-window NDVI exactly when it rains hardest; the next window is cleaner.
+- The result of a fixed, untuned rule is the baseline against which any optimised definition is judged.
 - (Add your own lines here.)
 
 ## 4. Decisions and open questions
@@ -123,15 +158,17 @@ All-India mean anomaly of the late-season composites, per year:
 | Central India negative patch | Open. Probably few good pixels there (to test). |
 | Does the detrended ranking match known monsoon years? | Yes, driest years have the lowest NDVI (r = +0.78 against JJAS rain) |
 | Where does NDVI respond to rain? | Dry and rain-fed regions (median r +0.42 in the driest third), not in the wettest third |
-| Analysis region | Open. Fix a rule from climatology before looking at any event results (decide by Day 19). |
+| Analysis region | Decided: driest two-thirds by mean JJAS rain (up to 958 mm), 3309 cells. A check with all cells is still to do. |
+| Does NDVI respond to heavy-rain windows? | Yes, a little: +0.0109 (SE 0.0024) one window later, 17 of 20 years positive |
+| Does NDVI availability depend on rainfall? | Yes in the same window (0.72 heavy against 0.86 other); no in the next window (0.85 against 0.86) |
 | Does NDVI availability depend on rainfall? | Open (from Day 15) |
 
 ## 5. Next (rest of Day 16)
 
-- Decide the region rule (from mean rainfall or coverage, before any event results).
+- Dose-response check: mean NDVI anomaly one window later against the rain level (bins of the cell's own rainfall percentile). Is the response steady, or do only the extremes matter?
 - Check the central India patch against the number of valid years.
-- Build rainfall in 16-day windows aligned to the real composite dates.
-- First look at heavy-rain windows against the NDVI change per cell (the real gate, since so far only seasonal totals were tested).
+- Repeat the heavy-window comparison for all cells and for the strict mask (sensitivity).
+- Then Day 17 to 19: literature gap and the Milestone 2 impact target.
 
 ## 6. Update and commit
 
