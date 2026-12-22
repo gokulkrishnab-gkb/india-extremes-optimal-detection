@@ -66,6 +66,28 @@ What would make this wrong: a paper that already does this, perhaps in another f
 
 What this means honestly: the idea of optimising a threshold against an impact is not new. The possible contribution is the transfer to a gridded satellite impact signal over India, with several event parameters and a held-out-year design, plus our finding about the shape of the NDVI response. That is a more modest claim than "nobody has optimised event definitions".
 
+## 3c. The three closest papers, read through a page-fetching tool
+
+I read these through a tool that returns a summary of each page, not the raw text, and for the Climatic Change paper only part of the page was available. Treat the details as a good first read and check them in the papers.
+
+| Paper | What it does | What it means for us |
+|---|---|---|
+| Cheng, Zhan, De Kauwe, Hildebrandt and Orth, *Global vegetation responses to wet and dry soil moisture extremes*, Biogeosciences 23, 5117 (2026) | Extremes are defined from ERA5-Land **soil moisture** (not rainfall): overall and seasonal 5th/95th percentiles, events merged and short ones dropped, 2000 to 2023, global. The response is the mean MOD13C1 NDVI anomaly during each event (0.1 degree, linear trend and seasonal cycle removed). A random forest attributes the response to pre-event vegetation, event characteristics and background climate. Wet extremes give both greening and browning; negative responses are most tied to pre-event vegetation condition; timing is the top event characteristic and severity is not reported as dominant. | The closest conceptual match, but about soil moisture and not rain, and global and not India. Same steps as ours (NDVI anomaly, linear detrend, seasonal cycle removed). **Timing in the season matters, and we have not tested it yet.** Its stated limits match ours: percentiles miss absolute waterlogging thresholds, and 16-day NDVI smooths fast responses. |
+| Fontes, Gorst and Palmer (2021), *Threshold effects of extreme weather events on cereal yields in India*, Climatic Change 165, 26 | A panel threshold model on district data from the ICRISAT database (1966 to 2011), with SPEI as the threshold variable and cereal yield as the impact. At most two thresholds, 1% trimming. Thresholds in dry conditions strongly reduce yield but are rarely crossed; severe thresholds have been crossed more often over time. | An objective, data-identified threshold against an impact in India, so that part is not new. The page I read described no held-out test (it may be in the supplement). It uses yield and SPEI, not rainfall events or satellite data. A candidate source of an impact target (district yields), to check. |
+| Gariano et al., EGU 2015 abstract, *Validation and evaluation of epistemic uncertainty in rainfall thresholds for regional scale landslide forecasting* | Thresholds are scored with contingency tables, skill scores and ROC. Three weighted skill scores combine into one index whose weights depend on what the warning system needs. Thresholds were derived from 2002 to 2011 data (Sicily) and **validated on separate 2012 data**. Unreported landslides bias the scores. | A held-out time period is already used in this literature. The weighted objective makes explicit that "optimal" depends on the purpose, which we will have to state. Unreported impacts resemble our cloud-hidden NDVI. |
+
+### Gap statement v2 (more modest, tentative)
+
+> Each ingredient exists on its own: thresholds tuned against impacts with skill scores (landslides, floods), objective threshold identification against yields in India, held-out validation in time, and NDVI anomalies as a response to extremes (globally, for soil moisture). To my search so far, I have not found these combined for Indian monsoon rainfall events defined by threshold, duration, spatial extent and lag, scored against a gridded satellite vegetation response, and validated on held-out years.
+
+Honest reading: this is a combination and a transfer, not a new method. It can still be a useful and publishable application, but the paper should say so, and the likeliest outlet and the strength of the claim should be discussed with a supervisor before we plan around them.
+
+### What we add to our plan from these papers
+
+- **Season timing:** stratify the heavy-rain result by when in the monsoon the window falls (June to July against August to September), because timing was the top factor in the global study.
+- **A stated objective:** define in advance what "best" means for the event definition (as the landslide weights do), then optimise it.
+- **Missing impacts:** treat cloud-hidden NDVI as an uncertainty of the impact label, as the landslide work does for unreported events.
+
 ## 4. What this changes
 
 - Our dose-response result (flat above about the 75th percentile) is consistent with the literature's mixed response to wet extremes. It does not contradict anything I found.
@@ -75,7 +97,7 @@ What this means honestly: the idea of optimising a threshold against an impact i
 ## 5. What I have not verified
 
 - I read snippets and abstracts, not the full papers. Claims about each paper should be checked in the paper.
-- I did not capture the authors or title of the Biogeosciences paper. Check them before citing.
+- The Biogeosciences paper is Cheng et al. 2026 (section 3c), and it is about soil moisture extremes, not rainfall; my earlier summary in section 2 should be read with that in mind.
 - The second round covered skill-based thresholds, crop-yield thresholds and optimal detection. The gap claim still rests on snippets; a full reading of the closest papers (the India cereal-yield threshold paper, the ROC validation paper, Zhao et al. 2025) is needed before it goes in the README.
 
 ## 6. Update and commit
@@ -93,7 +115,7 @@ git push
 
 ## 7. Next
 
-- Read the Biogeosciences paper in full (closest to our finding) and one India NDVI-rain paper.
+- Read the three papers of section 3c yourself (they are short enough), and write a short note for each in `docs/papers/` in the same format as `zhao2025_opt.md`.
 - Second search round: done (section 3b). Possible third round: satellite vegetation anomalies as an impact label for events; vegetation lag after rain.
 - For Milestone 2, check whether district-level crop yield data for India exist and are usable, as an impact target that responds to damage.
 - Then Day 18: refine the gap statement. Day 19: Milestone 2 (impact target).
