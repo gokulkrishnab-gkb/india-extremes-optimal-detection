@@ -59,21 +59,32 @@ Next window when the same window was hidden: -0.0008 ± 0.0039. When it was usab
 | + same year | +0.0070 ± 0.0030 | -0.0169 ± 0.0037 |
 | + similar rain amount | +0.0019 ± 0.0028 | -0.0119 ± 0.0035 |
 
-Gap for heavy events, hidden minus visible, last row: about -0.010, error = ______ (fill in).
+Gap for heavy events, hidden minus visible, last row: -0.0099 ± 0.0050. That is just under twice its error, so it did **not** pass the rule set before running it.
 
 ## What it means so far
 
-After matching rain amount, being hidden makes no clear difference in ordinary windows, but it does after heavy rain. The heavy events I can see in their own window are not typical of all heavy events.
+- **Clear:** usable data falls with rain in the same window.
+- **Fairly clear:** hiding goes with a different next-window value after heavy rain than in ordinary windows (extra effect, 3.4 times its error).
+- **Borderline:** hidden heavy events being followed by less greening than visible ones (2.0 times its error).
+
+This is a promising lead, not yet a finding.
 
 ## Open questions
 
 - Rain matching is coarse: heavy rain has only two classes (95-99 and above 99).
 - Is it a real plant effect (long cloudy spell, little sunlight, waterlogging) or a satellite effect (poorer next-window data)?
 - Does it hold with the strict mask, with EVI, and with another pixel-count limit?
-- Is this finding really new? Needs a targeted search.
+- Is this finding really new? A first search found nothing doing this. A full literature review is still needed.
+
+## Decision
+
+- The cloud question is the project.
+- Bayesian analysis comes at the correction step, after the simple tests.
+- Exam for any correction: fit on visible events only, predict the next-window values of hidden events from their rain, and compare with what was measured.
 
 ## Next
 
+0. Write down the test plan and the pass rule before running any new variant.
 1. Finer rain control, and number of rainy days from the daily IMD data.
 2. Use the good-pixel counts (n_loose) in the yearly files.
 3. Robustness: strict mask, EVI, all land cells.
